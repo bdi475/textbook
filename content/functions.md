@@ -96,7 +96,7 @@ print(some_variable)  # Output: None
 if some_variable is None:
     print("The variable has no value.")
 
-# You can use the logical not operator to check for a None value
+# Use `is not None` to check that a variable has a value
 if some_variable is not None:
     print("The variable has a value.")
 ```
@@ -176,7 +176,7 @@ Python comes with many built-in functions that you can use without needing to de
 - `print()`: Outputs text to the console.
 - `len()`: Returns the length of a collection (like a list or string).
 - `type()`: Returns the type of an object.
-- `int()`, `float()`, `str()`: Convert values to integers, floats
+- `int()`, `float()`, `str()`: Convert values to integers, floats, and strings, respectively.
 - `sum()`: Returns the sum of a collection of numbers.
 - `max()`, `min()`: Return the maximum or minimum value from a collection.
 - `abs()`: Returns the absolute value of a number.

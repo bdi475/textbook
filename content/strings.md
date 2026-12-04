@@ -46,6 +46,26 @@ laugh = "Ha" * 3
 print(laugh)  # Output: HaHaHa
 ```
 
+### 🧩 f-strings (Formatted String Literals)
+
+An f-string lets you insert the values of variables (or any expression) directly into a string. Put the letter `f` right before the opening quote, then write the expression inside curly braces `{}`.
+
+```python
+name = "Illini"
+num_courses = 5
+print(f"{name} is taking {num_courses} courses.")  # Output: Illini is taking 5 courses.
+```
+
+Unlike concatenation with `+`, f-strings automatically convert numbers to text, so you don't need to call `str()`. You can also format numbers by adding a format specifier after a colon:
+
+```python
+price = 1234.5
+print(f"Total: ${price:,.2f}")  # Output: Total: $1,234.50
+print(f"Growth: {0.0731:.1%}")  # Output: Growth: 7.3%
+```
+
+You will see f-strings used throughout this textbook to print readable results.
+
 ### 📏 String Length
 
 You can find the length of a string using the `len()` function.
