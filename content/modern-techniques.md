@@ -4,7 +4,7 @@ Traditional business analytics was all about looking backward. We'd pull up dash
 
 But AI and Machine Learning have changed the game. Instead of just describing the past, we're now building models that actually predict the future ("What's likely to happen next?") and recommend actions ("Here's what you should do about it").
 
-Two things made this possible: we suddenly have access to massive amounts of data, and researchers have built incredibly powerful models that we can use right out of the box.
+Two things made this possible: we suddenly have access to massive amounts of data, and researchers have built incredibly powerful models that we can use right out of the box. The most visible example is the rise of large language models (LLMs) and generative AI assistants since 2022, but the same ideas power many smaller, specialized models that analysts use every day.
 
 ## 🤗 Transfer Learning & Hugging Face
 
@@ -30,11 +30,11 @@ The idea is brilliant in its simplicity. First, someone trains a massive model o
 | **Computer Vision**                   | ResNet or VGG trained on ImageNet | Detect product defects, medical imaging |
 | **Natural Language Processing (NLP)** | BERT, GPT, or RoBERTa             | Sentiment analysis, chatbots            |
 | **Speech Recognition**                | Wav2Vec, Whisper                  | Transcribe calls, detect emotions       |
-| **Finance/Analytics**                 | Pretrained time-series models     | Forecast stock prices, detect anomalies |
+| **Finance/Analytics**                 | Pretrained time-series models (e.g., Chronos, TimesFM) | Forecast sales and demand, detect anomalies |
 
 ### 🏢 What is Hugging Face?
 
-[Hugging Face](https://huggingface.co/) started as a company but has grown into this massive open-source community. They've built the infrastructure that makes cutting-edge ML models available to anyone who can write a few lines of Python.
+[Hugging Face](https://huggingface.co/) is a company that has built a massive open-source community around sharing ML models and datasets. They've built the infrastructure that makes cutting-edge ML models available to anyone who can write a few lines of Python.
 
 ![Hugging Face Logo](images/modern-techniques/huggingface-logo.png)
 
@@ -42,31 +42,39 @@ The idea is brilliant in its simplicity. First, someone trains a massive model o
 
 Here's what they provide:
 
-1.  **The Model Hub:** Over 100,000 pre-trained models that you can just download and use. Google, Meta, and thousands of researchers share their models here. Need sentiment analysis? Text summarization? Image classification? There's a model for that.
+1.  **The Model Hub:** Millions of pre-trained models (roughly 3 million public models as of 2026) that you can just download and use. Google, Meta, and thousands of researchers share their models here. Need sentiment analysis? Text summarization? Image classification? There's a model for that.
 2.  **The `transformers` Library:** A Python library that handles all the messy details. You can download and run any model from the Hub with surprisingly little code.
 3.  **The `pipeline` API:** This is the easiest entry point. A `pipeline` wraps up a pre-trained model and all the pre-processing steps into one simple function you can call.
 
 ### 🚀 How to Use a Hugging Face Pipeline
 
-Using a state-of-the-art AI model is easy. First, install the library with `pip install transformers`.
+Using a state-of-the-art AI model is easy. First, install the library along with PyTorch, the deep learning framework it runs on: `pip install transformers torch`. (Starting with version 5, the `transformers` library supports PyTorch only.)
 
 Then, you can set up a pipeline for a specific task in just a few lines of code. Here's an example of sentiment analysis:
 
 ```python
 from transformers import pipeline
 
-# 1. Initialize the pipeline for a specific task
+# 1. Initialize the pipeline for a specific task and model
 # The first time you run this, it'll download the model (takes a minute)
-classifier = pipeline("sentiment-analysis")
+classifier = pipeline(
+    "sentiment-analysis",
+    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+)
 
 # 2. Now just use it like a function
 review = "The product is amazing, but the shipping was too slow."
 result = classifier(review)
 
 print(result)
-# Output: [{'label': 'POSITIVE', 'score': 0.999...}]
-# (Note: The default model gives one overall sentiment)
+# Output: [{'label': 'NEGATIVE', 'score': 0.998...}]
 ```
+
+Notice that the model gives only **one overall label** for the whole review. This review praises the product but complains about the shipping, and the model decided that the complaint outweighs the praise. If you need separate sentiment for each aspect of a review (product vs. shipping), you need a different approach, such as splitting the review into sentences or using an LLM (see below).
+
+:::{tip} Always specify the model
+If you call `pipeline("sentiment-analysis")` without a `model` argument, Hugging Face picks a default model and prints a warning that this is not recommended. Naming the model explicitly makes your results reproducible, because everyone who runs your code uses the same model.
+:::
 
 ---
 
@@ -84,14 +92,16 @@ Modern techniques use contextual models that understand the meaning of entire se
 
 ### ⚙️ How VADER Works
 
-**Lexicon (Dictionary):** At its core, VADER uses a large, human-validated dictionary that maps words, emojis, and slang to a sentiment score.
+**Lexicon (Dictionary):** At its core, VADER uses a large, human-validated dictionary that maps words, emoticons, and slang to a sentiment score (from -4 to +4).
 
-    - `"good"`: +1.9
-    - `"bad"`: -2.1
-    - `":)"`: +1.5
-    - `"SUCKS"`: -2.3
+- `"good"`: +1.9
+- `"bad"`: -2.5
+- `":)"`: +2.0
+- `"sucks"`: -1.5
 
-It then sums up these scores, normalizes them, and gives you a `compound` score from -1 (most negative) to +1 (most positive).
+**Rules:** VADER then adjusts these scores using simple rules. For example, "not good" flips the sign, "very good" boosts the score, and writing in ALL CAPS or adding exclamation marks increases the intensity.
+
+Finally, it sums up the adjusted scores, normalizes them, and gives you a `compound` score from -1 (most negative) to +1 (most positive).
 
 **✅ Pros of Rule-based Models:**
 
@@ -111,7 +121,7 @@ Modern sentiment analysis uses Transformer models (like BERT, RoBERTa, or Distil
 
 ### 🔧 How Hugging Face Models Work
 
-1.  **Pre-training:** These are massive neural networks (often with billions of parameters) that are "pre-trained" by reading a huge portion of the internet.
+1.  **Pre-training:** These are large neural networks (from tens of millions to billions of parameters; DistilBERT, the model used below, has about 66 million) that are "pre-trained" by reading huge amounts of text, such as books and web pages.
 
 2.  **Understanding Context:** During this training, they don't just memorize words; they learn the relationships between words. This is the key difference. The model learns that the word "sick" means something different in "I am _sick_" versus "That was a _sick_ guitar solo."
 
@@ -122,7 +132,7 @@ Modern sentiment analysis uses Transformer models (like BERT, RoBERTa, or Distil
 **✅ Pros of Contextual Models:**
 
 - **State-of-the-Art Accuracy:** They are far more accurate because they understand the _meaning and context_ of the entire sentence.
-- **Handles Nuance:** They are much better at understanding sarcasm, complex negation, and domain-specific language.
+- **Handles Nuance:** They are generally better at understanding context, complex negation, and domain-specific language (although, as you'll see below, they are far from perfect).
 - **Flexible:** You can choose from thousands of models, including models fine-tuned for specific domains (e.g., `twitter-roberta-base-sentiment` or models for financial news).
 
 **❌ Cons of Contextual Models:**
@@ -144,17 +154,19 @@ vader_analyzer = SentimentIntensityAnalyzer()
 def get_vader_score(text):
     return vader_analyzer.polarity_scores(text)['compound']
 
-# Setup Hugging Faces
+# Setup Hugging Face
 # This downloads a model fine-tuned for sentiment analysis
-# (This model, distilbert-base-uncased-finetuned-sst-2-english,
-# is a good, small, fast default.)
-hf_pipeline = pipeline("sentiment-analysis")
+# (DistilBERT fine-tuned on movie reviews: small and fast)
+hf_pipeline = pipeline(
+    "sentiment-analysis",
+    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+)
 
 def get_hf_score(text):
     # The pipeline returns a list of dictionaries
     # e.g., [{'label': 'NEGATIVE', 'score': 0.999}]
     result = hf_pipeline(text)[0]
-    # We'll make negative scores, and positive scores positive
+    # Make negative predictions negative and positive predictions positive
     if result['label'] == 'NEGATIVE':
         return -result['score']
     else:
@@ -187,11 +199,13 @@ print(df)
 | This new feature is sick!                  | -0.5562     | -0.999554         |
 | The movie wasn't bad, actually.            | 0.4310      | 0.980462          |
 
-:::{warning} Do not use rule-based models
+Look closely at the results. Both models handle the easy sentences and the negation in sentence 5. However, **both models get the sarcastic sentence (3) and the slang sentence (4) wrong**: they rate the delayed flight as positive and the "sick" new feature as negative. The Hugging Face model is also extremely confident (scores close to ±1) even when it is wrong. This small model was fine-tuned on movie reviews, so it has rarely seen this kind of language.
 
-If you have access to modern contextual models (like Hugging Face), always prefer those over rule-based models like VADER. The accuracy improvements are significant, especially for real-world text that includes sarcasm, slang, and complex sentence structures.
+:::{important} Prefer contextual models, but always validate
 
-Most benchmarks show that contextual models outperform rule-based models by a wide margin.
+Modern contextual models usually outperform rule-based models like VADER on real-world text, and they are the better default choice. But no model is perfect. Sarcasm and slang remain hard, and a model's confidence score does not tell you whether it is correct.
+
+Before you rely on any sentiment model, manually label a sample of your own data (say, 100 reviews) and check how often the model agrees with you. If a small model struggles, try a model fine-tuned on text similar to yours (e.g., social media posts or financial news) or a large language model.
 
 :::
 
@@ -209,7 +223,9 @@ Here's how it works: The model already understands language deeply enough that i
 from transformers import pipeline
 
 # Set up the zero-shot classifier
-zero_shot_classifier = pipeline("zero-shot-classification")
+zero_shot_classifier = pipeline(
+    "zero-shot-classification", model="facebook/bart-large-mnli"
+)
 
 ticket = "My monthly subscription bill is wrong, I was overcharged."
 my_categories = ["Billing Inquiry", "Technical Support", "Sales Lead", "Spam"]
@@ -220,12 +236,12 @@ print(result)
 # Output:
 # {
 #  'sequence': 'My monthly subscription bill is wrong, I was overcharged.',
-#  'labels': ['Billing Inquiry', 'Technical Support', 'Sales Lead', 'Spam'],
-#  'scores': [0.95..., 0.02..., 0.01..., 0.01...]
+#  'labels': ['Billing Inquiry', 'Sales Lead', 'Technical Support', 'Spam'],
+#  'scores': [0.73..., 0.13..., 0.07..., 0.06...]
 # }
 ```
 
-No training, no labeled data. You just tell it what categories you care about.
+The labels are sorted from most to least likely, so the model correctly picked "Billing Inquiry". No training, no labeled data. You just tell it what categories you care about. (As always, check the results on a sample of real tickets before you automate anything.)
 
 ---
 
@@ -238,7 +254,11 @@ NER is all about pulling structured information out of messy text. The model sca
 ```python
 from transformers import pipeline
 
-ner_pipeline = pipeline("ner", grouped_entities=True)
+ner_pipeline = pipeline(
+    "ner",
+    model="dbmdz/bert-large-cased-finetuned-conll03-english",
+    aggregation_strategy="simple",  # combine word pieces into whole entities
+)
 text = "Tim Cook announced at the Apple conference that Microsoft will be a key partner."
 
 results = ner_pipeline(text)
@@ -247,7 +267,7 @@ print(results)
 # Output:
 # [
 #  {'entity_group': 'PER', 'score': 0.99..., 'word': 'Tim Cook', ...},
-#  {'entity_group': 'ORG', 'score': 0.99..., 'word': 'Apple', ...},
+#  {'entity_group': 'ORG', 'score': 0.89..., 'word': 'Apple', ...},
 #  {'entity_group': 'ORG', 'score': 0.99..., 'word': 'Microsoft', ...}
 # ]
 ```
@@ -264,24 +284,20 @@ Traditionally, topic modeling relied on statistical methods like LDA (Latent Dir
 
 Modern tools like **BERTopic** use the same transformer models we've been discussing. Unlike older statistical methods, these actually understand what words _mean_, so you get much more coherent and useful topics.
 
-**Example:** Analyze survey responses using BERTopic:
+**Example:** Analyze survey responses using BERTopic (install with `pip install bertopic`):
 
 ```python
 from bertopic import BERTopic
 import pandas as pd
 
-# In real life, you'd load thousands of responses from a CSV
-# df = pd.read_csv("survey_responses.csv")
-# docs = df['open_ended_response'].tolist()
+# Load thousands of open-ended responses from a CSV file
+df = pd.read_csv("survey_responses.csv")
+docs = df["open_ended_response"].dropna().tolist()
 
-# For this example, here's a small set of feedback
-docs = [
-    "The checkout process was very confusing.",
-    "I couldn't find the 'contact us' page on the website.",
-    "Why is shipping so expensive? It costs more than the product.",
-    "The website is hard to navigate and I got lost.",
-    "Please offer free shipping or lower the cost."
-]
+# Each response looks something like this:
+# "The checkout process was very confusing."
+# "Why is shipping so expensive? It costs more than the product."
+# "The website is hard to navigate and I got lost."
 
 # Set up BERTopic (it uses Hugging Face models behind the scenes!)
 topic_model = BERTopic()
@@ -293,11 +309,47 @@ topics, probabilities = topic_model.fit_transform(docs)
 print(topic_model.get_topic_info())
 # You'll see something like:
 #   Topic  Count  Name
-#   -1     ...    "shipping_cost_website_..."
-#    0     ...    "website_navigation_confusing_..."
+#   -1     ...    -1_the_and_to_it    <- outliers that didn't fit any topic
+#    0     ...    0_shipping_cost_free_expensive
+#    1     ...    1_website_navigate_find_page
 ```
 
-Even with just five responses, it can separate "shipping cost complaints" from "website navigation issues." Imagine what it can do with thousands of responses.
+BERTopic can separate themes like "shipping cost complaints" from "website navigation issues" without you defining the topics in advance. Topic `-1` collects outlier responses that don't fit any topic well.
+
+:::{note} Topic modeling needs enough data
+BERTopic groups similar documents into clusters, so it needs a reasonably large collection of documents (hundreds or more) to find meaningful topics. With only a handful of documents, it will either fail with an error or put every document into the outlier topic.
+:::
+
+---
+
+## 💬 Large Language Models (LLMs) and Generative AI
+
+Large language models (LLMs) are the technology behind AI assistants such as ChatGPT, Claude, and Gemini. They are built on the same transformer architecture as the Hugging Face models above, but they are much larger and are trained to follow instructions written in plain language (called _prompts_). Many open-weight LLMs are also available on the Hugging Face Hub.
+
+Because you can describe a task in plain language, a single LLM can perform many of the tasks in this chapter (sentiment analysis, zero-shot classification, entity extraction, and summarizing themes) without a separate model for each task. For example, a prompt for classifying support tickets might look like this:
+
+```text
+Classify the customer support ticket below into exactly one of these
+categories: Billing Inquiry, Technical Support, Sales Lead, Spam.
+Respond with the category name only.
+
+Ticket: "My monthly subscription bill is wrong, I was overcharged."
+```
+
+### 💼 How Analysts Use LLMs
+
+- **Working with text data:** Classifying, extracting fields from, or summarizing thousands of reviews, survey responses, or support tickets through an API.
+- **Writing and explaining code:** Drafting pandas, SQL, or plotting code, explaining error messages, and translating a business question into a SQL query.
+- **Exploring and communicating results:** Many BI tools and spreadsheets now include AI assistants that answer questions about a dataset or draft a summary of a dashboard.
+
+### ⚠️ Limitations and Responsible Use
+
+- **Hallucinations:** LLMs can produce confident, fluent answers that are wrong, including made-up numbers, columns, or citations. Always verify outputs, and run and check any code an LLM writes for you.
+- **Data privacy:** Text you send to an AI service may leave your organization. Never paste confidential, personal, or proprietary data into an AI tool unless your organization (or university) has approved that tool for that kind of data.
+- **Reproducibility and cost:** The same prompt can produce different answers on different runs, and models are updated or retired over time. API calls also cost money, which adds up across millions of rows. For large, repetitive tasks, a small specialized model (like the Hugging Face pipelines above) may be cheaper, faster, and more consistent.
+- **Bias:** LLMs learn from human-written text and can reflect its biases, which matters when outputs affect people (e.g., screening job applicants).
+
+Just like with the sentiment models above, the best practice is to evaluate an LLM on a sample of your own data that you have labeled by hand before trusting it at scale.
 
 ---
 
@@ -378,10 +430,10 @@ centrality = nx.degree_centrality(G)
 
 print(sorted(centrality.items(), key=lambda item: item[1], reverse=True))
 # Output:
-# [('Alice', 0.6), ('Bob', 0.6), ('Charles', 0.4), ('Eve', 0.4), ('David', 0.4)]
+# [('Alice', 0.75), ('Bob', 0.75), ('Charles', 0.5), ('David', 0.5), ('Eve', 0.5)]
 ```
 
-Alice and Bob are the most connected people in this network. They're the hubs. If you need to spread information quickly, start with them.
+Degree centrality is the number of connections a person has divided by the maximum possible number of connections (here, 4, since there are 5 people). Alice and Bob are each connected to 3 of the 4 other people, so their centrality is 3 / 4 = 0.75. Alice and Bob are the most connected people in this network. They're the hubs. If you need to spread information quickly, start with them.
 
 ---
 

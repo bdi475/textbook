@@ -30,9 +30,14 @@ An **Online Analytical Processing (OLAP)** database is designed specifically for
 - **Examples:** A **Data Warehouse**, a data mart, or a Business Intelligence (BI) dashboard.
 - **Analyst's View:** This is the analyst's playground. These systems are built for the exact type of complex, read-heavy queries we run.
 
-The critical takeaway is that a single database cannot excel at both jobs. This is why companies build **data warehouses**
+:::{important} The need for data warehouses
+The critical takeaway is that a single database cannot excel at both jobs. This is why companies build **data warehouses** - specialized OLAP systems fed by **ETL (Extract, Transform, Load)** or **ELT (Extract, Load, Transform)** pipelines that move data from OLTP sources to analytical storage.
+:::
 
-Data Storage Architecture: Row-Oriented vs. Columnar
+---
+
+## 🗃️ Data Storage Architecture: Row-Oriented vs. Columnar
+
 The performance difference between OLTP and OLAP systems stems from how they physically store data on a disk.
 
 Imagine a simple Sales table:
@@ -42,10 +47,6 @@ Imagine a simple Sales table:
 | 1                 | Apple       | North      | 1.00           |
 | 2                 | Berry       | South      | 0.50           |
 | 3                 | Apple       | West       | 1.25           |
-
-:::{important} The need for data warehouses
-The takeaway is that a single database cannot excel at both jobs. This is why companies build **data warehouses** - specialized OLAP systems fed by **ETL (Extract, Transform, Load)** pipelines that move data from OLTP sources to analytical storage.
-:::
 
 ### 📦 Row-Oriented Storage (Optimized for OLTP)
 
@@ -156,7 +157,7 @@ In the 2000s, the web exploded. Companies like Google, Amazon, and Facebook face
 This led to the creation of **NoSQL ("Not Only SQL")** databases, a family of non-relational databases built for flexibility and massive scale.
 
 - **Model:** Varies, but the key is a **flexible schema**. There is no predefined blueprint. You can store data as you receive it. This is called **schema-on-read** (you impose structure when you query the data, not when you store it).
-- **Key Feature (BASE):** To achieve speed and scale, NoSQL databases often trade strong ACID compliance for a model called **BASE** (Basically Available, Soft state, **Eventual consistency**).
+- **Key Feature (BASE):** To achieve speed and scale, many NoSQL databases relax strict ACID guarantees in favor of a model called **BASE** (Basically Available, Soft state, **Eventual consistency**). Many modern NoSQL databases (such as MongoDB and DynamoDB) can also provide stronger consistency or ACID transactions when you ask for them, usually at some cost in speed.
   - **Eventual Consistency:** This is a key concept. It means that if you update a record (like your social media profile), the change will propagate, but it may take a few seconds for all users globally to see it. This is unacceptable for a bank but perfectly fine for most web applications.
 
 :::{seealso} Liking a social media post
@@ -207,16 +208,18 @@ Here's the flow:
 
 ### 🧮 SQL vs. NoSQL: A Comparison
 
-NoSQL is not a replacement for SQL. They are different tools for different jobs. An analyst in a large company will almost certainly interact with both. Many modern systems are polyglot - organizations use SQL for transactions, NoSQL for scale, and even stream databases for real-time data (Kafka, Materialize, etc.).
+NoSQL is not a replacement for SQL. They are different tools for different jobs. An analyst in a large company will almost certainly interact with both. Many modern systems are polyglot - organizations use SQL for transactions, NoSQL for scale, and even streaming platforms for real-time data (e.g., Apache Kafka for moving event streams and Materialize for querying them with SQL).
+
+The table below describes the _typical_ differences. The boundaries have blurred over time: many NoSQL databases now offer stronger consistency options, and "distributed SQL" databases (such as Google Spanner and CockroachDB) and cloud data warehouses scale out horizontally.
 
 | **Feature**        | **SQL (Relational)**               | **NoSQL (Non-Relational)**             |
 | ------------------ | ---------------------------------- | -------------------------------------- |
 | **Data Model**     | Structured (Tables, Rows, Columns) | Flexible (Documents, Key-Value, Graph) |
 | **Schema**         | **Fixed** (Schema-on-Write)        | **Dynamic** (Schema-on-Read)           |
 | **Primary Use**    | OLTP, Data Warehousing (ACID)      | Big Data, Web Apps, Unstructured Data  |
-| **Consistency**    | **Strong** (ACID)                  | **Eventual** (BASE)                    |
+| **Consistency**    | **Strong** (ACID)                  | Often **Eventual** (BASE), tunable     |
 | **Query Language** | SQL                                | Varies (e.g., MQL for Mongo)           |
-| **Scaling**        | **Vertical** (Scale-Up)            | **Horizontal** (Scale-Out)             |
+| **Scaling**        | Traditionally **Vertical** (Scale-Up) | **Horizontal** (Scale-Out)          |
 
 ---
 
@@ -236,7 +239,8 @@ As data volume grows, a database must be able to scale to handle the load. There
 - **Analogy:** "Get more boxes."
 - **How it works:** You distribute the data and the workload across a cluster of many smaller, cheaper, commodity servers.
 - **Common with:** NoSQL databases (which are designed for this) and modern OLAP systems.
-- **Benefit:**
+- **Benefit:** Capacity can grow almost without limit by adding more machines, and the system can keep running even if one machine fails.
+- **Limitation:** Coordinating many machines adds complexity (e.g., keeping copies of data consistent across servers).
 
 ---
 
@@ -259,7 +263,7 @@ This ability to split a massive job into small parallel tasks is the foundation 
 - **Hadoop MapReduce** (the pioneer)
 - **Apache Spark** (in-memory distributed computing)
 - **Dask** (Python-native parallel computing)
-- **Google BigQuery / AWS Athena** (serverless distributed query engines)
+- **Google BigQuery / Amazon Athena** (serverless distributed query engines)
 
 :::{hint} Split-Apply-Combine Pattern
 
@@ -275,8 +279,9 @@ In fact, Split-Apply-Combine is a universal pattern in data analysis, whether yo
 Modern analytics pushes beyond batch processing:
 
 - **Serverless Databases:** Auto-scale with usage (e.g., BigQuery, Aurora Serverless).
-- **Streaming Databases:** Process events in real-time (e.g., Kafka, Materialize).
-- **Vector Databases (e.g., Pinecone, Milvus):** Store machine-learning embeddings for semantic search and generative AI.
+- **Streaming Platforms and Databases:** Process events in real-time (e.g., Apache Kafka for event streams, Materialize for SQL over streams).
+- **Vector Databases (e.g., Pinecone, Milvus, PostgreSQL with the `pgvector` extension):** Store machine-learning embeddings for semantic search and retrieval-augmented generation (RAG), a common way to let generative AI assistants answer questions using a company's own documents.
+- **Data Lakehouses and Open Table Formats:** Store data in open file formats (e.g., Apache Iceberg, Delta Lake) on cheap object storage while still supporting SQL and reliable updates (e.g., Databricks, Snowflake, Microsoft Fabric).
 - **Hybrid Transaction/Analytical Processing (HTAP):** Systems like SingleStore and AlloyDB that aim to combine OLTP and OLAP in one engine.
 
 ---

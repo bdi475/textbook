@@ -50,16 +50,17 @@ Readability counts.
 - **1991**: The first official release of Python (version 0.9.0) included functions, exceptions, and core data types.
 - **2000**: Python 2.0 was released, adding list comprehensions and garbage collection.
 - **2008**: Python 3.0 was released, a major redesign to remove inconsistencies (though it was initially controversial).
-- **Today**: Python 3 is the standard. Python 2 reached end of life in 2020.
+- **2020**: Python 2 reached end of life. Python 3 is now the only supported version.
+- **Today**: A new Python 3.x version is released every October (for example, Python 3.15 was released in October 2026), and each version receives updates for about five years.
 
 ## 🌍 Python Ecosystem
 
 Python's power comes from its huge ecosystem of libraries and frameworks:
 
-- **Data Science & AI**: NumPy, Pandas, Matplotlib, scikit-learn, TensorFlow, PyTorch.
+- **Data Science & AI**: NumPy, Pandas, Polars, Matplotlib, Plotly, scikit-learn, PyTorch, Hugging Face Transformers.
 - **Web Development**: Django, Flask, FastAPI.
 - **Automation & Scripting**: Selenium, BeautifulSoup.
-- **Finance & Business**: QuantLib, Zipline, openpyxl.
+- **Finance & Business**: QuantLib, statsmodels, openpyxl (Excel files). Microsoft Excel can also run Python directly through Python in Excel.
 - **Scientific Computing**: SciPy, SymPy, Jupyter Notebooks.
 
 ---
@@ -80,12 +81,12 @@ Python's power comes from its huge ecosystem of libraries and frameworks:
 ### 📊 Python vs. R
 
 - **R** is specialized for statistics and data visualization.
-- **Python** is more general-purpose. Additionally, Python has powerful machine learning and deep learning libraries (TensorFlow, PyTorch, Keras, etc.) that make it a strong competitor in data science.
+- **Python** is more general-purpose. Additionally, Python has powerful machine learning and deep learning libraries (PyTorch, TensorFlow, Keras, etc.) that make it a strong competitor in data science.
 
 ### 🌐 Python vs. JavaScript
 
 - **JavaScript** dominates web development in the browser.
-- **Python** dominates in data analytics, AI, and backend web development (e.g., Django, Flask).
+- **Python** dominates in data analytics and AI, and is widely used for backend web development (e.g., Django, Flask, FastAPI).
 - Both have vibrant ecosystems, but they serve slightly different purposes.
 
 ::::{grid} 1 1 2 2
@@ -125,7 +126,7 @@ Python's power comes from its huge ecosystem of libraries and frameworks:
 
 To understand how the Python interpreter executes your code, we first need to understand *expression*s in the context of programming.
 
-An expression is a syntatic entity that may be _evaluated_ to determine its value ([source](<https://en.wikipedia.org/wiki/Expression_(computer_science)>)). Here is a simple expression.
+An expression is a syntactic entity that may be _evaluated_ to determine its value ([source](<https://en.wikipedia.org/wiki/Expression_(computer_science)>)). Here is a simple expression.
 
 $$
 1 + 2
@@ -143,7 +144,7 @@ We are trained to perform the arithmetic operations in the predefined order of o
 
 1. Evaluate $(1 + 2)$ to $3$,
 2. Evaluate $(4 \div 2)$ to $2$,
-3. Rewrite the equation to $3 \times 2$,
+3. Rewrite the expression as $3 \times 2$,
 4. Evaluate $3 \times 2$ to $6$
 
 Python executes your program in a similar fashion. It evaluates your expressions from left to right (except when you're performing an assignment operation, which we will discuss later). The operator precedence also emulates the mathematical order of operations, except that there are some operators that only exist in Python.

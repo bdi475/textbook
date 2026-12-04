@@ -2,7 +2,7 @@
 
 Jupyter Notebooks are an open-source web application that allows you to create and share documents that contain live code, equations, visualizations, and narrative text. They are widely used in data science, machine learning, and scientific computing for data cleaning and transformation, numerical simulation, statistical modeling, data visualization, and machine learning.
 
-The name "Jupyter" is a combination of "**Ju**lia", "**Py**thon", and "**R**", which are three programming languages commonly used in data science. The name also pays homage to Galileo's notebooks, as Jupiter is the largest planet in our solar system and was named after the Roman god Jupiter.
+The name "Jupyter" is a combination of "**Ju**lia", "**Py**thon", and "**R**", which are three programming languages commonly used in data science. The name also pays homage to Galileo's notebooks, in which he recorded his discovery of the moons of Jupiter. Like Galileo's notebooks, Jupyter Notebooks combine observations (data and results) with notes that explain them.
 
 ```{image} images/jupyter-name-origin.jpg
 :alt: Where does the name Jupyter come from?
@@ -27,8 +27,8 @@ The name "Jupyter" is a combination of "**Ju**lia", "**Py**thon", and "**R**", w
 
 There are multiple ways to run Jupyter Notebooks:
 
-1. **JupyterLab Desktop App (recommended for this course)**: JupyterLab is the next-generation user interface for Jupyter Notebooks. It provides a more flexible and powerful environment for working with notebooks, code, and data. You can download the JupyterLab desktop app from [here](https://github.com/jupyterlab/jupyterlab-desktop/releases).
-2. **Anaconda Distribution (Local Installation via Anaconda)**: Anaconda is a popular distribution of Python and R for scientific computing and data science. It comes with Jupyter Notebooks pre-installed. You can download Anaconda from [here](https://www.anaconda.com/products/distribution).
+1. **JupyterLab Desktop App (recommended for this course)**: JupyterLab is the next-generation user interface for Jupyter Notebooks. It provides a more flexible and powerful environment for working with notebooks, code, and data. You can download the JupyterLab desktop app from [here](https://github.com/jupyterlab/jupyterlab-desktop/releases). Always download the latest release, since newer releases include important security fixes.
+2. **Anaconda Distribution (Local Installation via Anaconda)**: Anaconda is a popular distribution of Python and R for scientific computing and data science. It comes with Jupyter Notebooks pre-installed. You can download Anaconda from [here](https://www.anaconda.com/download). Anaconda is free for coursework at universities, but its terms of service require a paid license for most organizations with 200 or more employees. If you plan to keep using conda after the course (for example, at work), consider [Miniforge](https://conda-forge.org/download/), a free, community-maintained installer that uses the `conda-forge` channel.
 
 3. **JupyterLab (Local Installation via `pip`)**: JupyterLab is the next-generation user interface for Jupyter Notebooks. It provides a more flexible and powerful environment for working with notebooks, code, and data. You can install it using pip:
 
@@ -80,4 +80,8 @@ The underlying process for a Jupyter Notebook environment is REPL-based, just se
 
 ### 🧠 Maintaining State with the Kernel
 
-The kernel maintains the state of the notebook, including variables, functions, and imports. This means that you can run code cells in any order, and the state will persist until you restart the kernel or close the notebook.
+The kernel maintains the state of the notebook, including variables, functions, and imports. This means that you can run code cells in any order, and the state will persist until you restart the kernel or shut it down.
+
+:::{warning} Run cells from top to bottom
+Because the kernel remembers everything you have run, a notebook can appear to work even though its cells would fail if they were run in order (for example, if you deleted a cell that defined a variable you still use). Before you submit or share a notebook, restart the kernel and run all cells from top to bottom (**Kernel → Restart Kernel and Run All Cells** in JupyterLab) to make sure it still works.
+:::

@@ -105,10 +105,10 @@ You can change the value of a variable by reassigning it.
 
 ```python
 # Reassigning a variable
-current_year = 2023
+current_year = 2026
 print("The current year is:", current_year)
 
-current_year = 2024
+current_year = 2027
 print("The new year is:", current_year)
 ```
 
@@ -172,7 +172,8 @@ These are used to perform mathematical operations.
 - `+` : Addition
 - `-` : Subtraction
 - `*` : Multiplication
-- `/` : Division
+- `/` : Division (always returns a `float`)
+- `//`: Floor Division (divides and rounds down to the nearest whole number)
 - `**`: Exponent (Power)
 - `%` : Modulus (Remainder)
 
@@ -180,10 +181,13 @@ These are used to perform mathematical operations.
 a = 10
 b = 3
 
-print("Addition:", a + b)
-print("Division:", a / b)
-print("Exponent:", a ** b)
-print("Remainder:", a % b)
+print("Addition:", a + b)        # Addition: 13
+print("Subtraction:", a - b)     # Subtraction: 7
+print("Multiplication:", a * b)  # Multiplication: 30
+print("Division:", a / b)        # Division: 3.3333333333333335
+print("Floor Division:", a // b) # Floor Division: 3
+print("Exponent:", a ** b)       # Exponent: 1000
+print("Remainder:", a % b)       # Remainder: 1
 ```
 
 ### ⚖️ Comparison Operators
@@ -243,13 +247,13 @@ The structure is as follows:
 temperature = 22
 
 if temperature > 30:
-  print("It's a hot day! Stay hydrated.")
+    print("It's a hot day! Stay hydrated.")
 elif temperature > 20:
-  print("The weather is nice and warm.")
+    print("The weather is nice and warm.")
 elif temperature > 10:
-  print("It's a bit chilly, consider a jacket.")
+    print("It's a bit chilly, consider a jacket.")
 else:
-  print("It's cold outside. Bundle up!")
+    print("It's cold outside. Bundle up!")
 ```
 
 :::{note} The `elif` and `else` blocks are optional
@@ -321,7 +325,7 @@ This line is outside the if-block
 ### 👍 Common Practices
 
 - Use **4 spaces** for indentation (the Python standard).
-- Avoid mixing tabs and spaces. Python 3 does not allow it.
+- Avoid mixing tabs and spaces. Python 3 raises a `TabError` when tabs and spaces are mixed inconsistently.
 - Most code editors (e.g., VS Code, PyCharm, Jupyter) can automatically insert 4 spaces when you press the **Tab** key.
 
 In Python, **indentation is not just style. It's syntax**. Correct indentation is required for your code to run.

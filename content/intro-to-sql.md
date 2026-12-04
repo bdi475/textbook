@@ -160,9 +160,9 @@ If you want to try out columnar databases locally, [DuckDB](https://duckdb.org/)
 | **1995**  | MySQL released                        | Open-source SQL revolution\*       |
 | **2000s** | PostgreSQL, SQL Server, Oracle growth | SQL dominates enterprise data      |
 | **2010s** | BigQuery, Redshift, Snowflake         | Cloud-based SQL analytics          |
-| **2020s** | DuckDB, SQLite, Polars SQL            | Local and embedded analytics SQL   |
+| **2020s** | DuckDB, Polars SQL, lakehouses        | Local and embedded analytics SQL   |
 
-\* MySQL was later acquired by Oracle Corporation in 2010, but it remains an open-source project maintained by the community.
+\* MySQL was acquired by Sun Microsystems in 2008, which Oracle Corporation acquired in 2010. Oracle still releases MySQL as open-source software (the Community Edition), and some of MySQL's original developers created [MariaDB](https://mariadb.org/), a community-developed fork of MySQL.
 
 #### 1970 - Birth of Relational Databases
 
@@ -178,7 +178,7 @@ In 1974, IBM began developing System R, a prototype relational database manageme
 
 :::{tip} Why do we use SQL instead of SEQUEL?
 
-The name "SEQUEL" was later changed to "SQL" due to trademark issues with an existing company named SEQUEL. Additionally, the acronym SQL (pronounced "S-Q-L") was adopted to better reflect the language's purpose as a structured query language for managing and manipulating relational databases.
+The name "SEQUEL" was later changed to "SQL" because "SEQUEL" was already a trademark of a UK aircraft company (Hawker Siddeley). Additionally, the acronym SQL (pronounced "S-Q-L") was adopted to better reflect the language's purpose as a structured query language for managing and manipulating relational databases.
 
 :::
 
@@ -202,7 +202,7 @@ For example, the SQL query you write for PostgreSQL will be very similar to the 
 
 ## 💼 Open-Source vs Proprietary Databases
 
-**Open-Source** means that the database software's **source code is freely available**. Anyone can use, modify, and distribute it under a permissive license (e.g., MIT, Apache, GPL).
+**Open-Source** means that the database software's **source code is freely available**. Anyone can use, modify, and distribute it under an open-source license, either a permissive license (e.g., MIT, Apache 2.0) or a copyleft license (e.g., GPL) that requires modified versions to be shared under the same terms.
 
 **Proprietary (Commercial)** means that the database is **owned and licensed** by a company. Users must pay for usage, support, or advanced features. The source code is closed.
 
@@ -226,6 +226,8 @@ For example, the SQL query you write for PostgreSQL will be very similar to the 
 :::{caution} Open-source does not always mean free
 
 Some open-source databases offer paid versions with additional features, enterprise support, or managed services. For example, MySQL offers both a community edition (free) and enterprise editions (paid) with advanced features and support.
+
+Licenses can also change over time. For example, Redis switched to a more restrictive "source-available" license in 2024 (before adding an open-source AGPL option in 2025), which led the community to create [Valkey](https://valkey.io/), an open-source fork. Always check the current license before adopting a database for commercial use.
 
 :::
 
@@ -288,6 +290,13 @@ An index is a special data structure that improves the speed of data retrieval o
 ### 🔄 Transactions
 
 A transaction is a sequence of one or more SQL operations that are treated as a single unit of work. The single unit must either be fully completed or fully rolled back to maintain data integrity. Transactions follow the ACID properties:
+
+- **Atomicity**: All operations in the transaction succeed, or none of them take effect.
+- **Consistency**: A transaction moves the database from one valid state to another (all constraints still hold).
+- **Isolation**: Transactions running at the same time do not interfere with each other.
+- **Durability**: Once a transaction is committed, its changes survive crashes and power failures.
+
+For example, transferring \$100 from a checking account to a savings account involves two updates (subtract from checking, add to savings). Wrapping both updates in a transaction guarantees that money is never subtracted from one account without being added to the other.
 
 ### 🖼️ Views
 
