@@ -21,6 +21,14 @@ pip install jupyter-book
 jupyter book start
 ```
 
+### 🏗️ Build the HTML Site
+
+```bash
+jupyter book build --html
+```
+
+Jupyter Book 2 runs on Node.js. The GitHub Actions workflow in `.github/workflows/deploy.yml` uses Node.js 24 (LTS) to build and deploy the site to GitHub Pages.
+
 ## ⚖️ License
 
 This textbook is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
