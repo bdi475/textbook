@@ -169,8 +169,8 @@ Teams get up-to-date insights without waiting for someone to run a script manual
 
 ### 📊 Cloud-Based Analytics and BI Tools
 
-- **Business Intelligence (Visualization) Services:** These tools allow users to create and share interactive dashboards. Examples include Power BI (part of Microsoft Fabric), Google Looker Studio, AWS Quick Sight (formerly Amazon QuickSight), and Tableau Cloud. Many of these tools now include AI assistants that let users ask questions about their data in plain English. The primary business advantage is creating a "single source of truth."
-- **Cloud Notebooks:** These are hosted Jupyter-style environments for data science, often pre-configured with popular libraries and integrated with other cloud services. Examples include Amazon SageMaker Studio, Google Colab / Vertex AI Workbench, Databricks Notebooks, and Deepnote.
+- **Business Intelligence (Visualization) Services:** These tools allow users to create and share interactive dashboards. Examples include Power BI (part of Microsoft Fabric), Google Data Studio (called Looker Studio from 2022 to 2026), AWS Quick Sight (formerly Amazon QuickSight), and Tableau Cloud. Many of these tools now include AI assistants that let users ask questions about their data in plain English. The primary business advantage is creating a "single source of truth."
+- **Cloud Notebooks:** These are hosted Jupyter-style environments for data science, often pre-configured with popular libraries and integrated with other cloud services. Examples include Amazon SageMaker Studio, Google Colab / Agent Platform Workbench (formerly Vertex AI Workbench), Databricks Notebooks, and Deepnote.
 
 **Real-World Example:** A marketing department uses Power BI. The team leader can view a live dashboard on their phone showing ad spend vs. conversion rates, pulling data directly from the cloud data warehouse. They can drill down from a high-level chart (total spend) to specific campaigns (Facebook vs. Google) in real-time, without asking an analyst to "re-run the report."
 
@@ -181,15 +181,15 @@ Before the cloud, only giant companies with huge budgets, specialized PhDs, and 
 | Level                   | Description                                                                                                 | Example Use Cases                                            |
 | :---------------------- | :---------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------- |
 | **Prebuilt AI APIs**    | Ready-made intelligent functions. No ML knowledge required; just call an API.                               | Sentiment analysis, language translation, image recognition. |
-| **Generative AI / Foundation Models** | Hosted large language models (LLMs) and other foundation models that you call through an API and instruct with natural-language prompts. | Summarizing documents, extracting fields from text, drafting reports. Services include Amazon Bedrock, Microsoft Foundry (Azure), and Google Vertex AI. |
+| **Generative AI / Foundation Models** | Hosted large language models (LLMs) and other foundation models that you call through an API and instruct with natural-language prompts. | Summarizing documents, extracting fields from text, drafting reports. Services include Amazon Bedrock, Microsoft Foundry (Azure), and Google's Gemini Enterprise Agent Platform (formerly Vertex AI). |
 | **AutoML / No-code ML** | Platforms that allow you to train custom models on your own data using a visual interface, with no coding.  | Classifying customer churn, predicting sales from a CSV.     |
-| **Custom ML / MLOps**   | Full-control platforms for data scientists to code, train, deploy, and manage sophisticated, custom models. | Amazon SageMaker AI, Azure Machine Learning, Google Vertex AI. |
+| **Custom ML / MLOps**   | Full-control platforms for data scientists to code, train, deploy, and manage sophisticated, custom models. | Amazon SageMaker AI, Azure Machine Learning, Google's Gemini Enterprise Agent Platform. |
 
 **Real-World Examples:**
 
 - **Prebuilt API:** A music streaming company could use Google's Natural Language API for sentiment analysis. It analyzes what people are saying about a new album or podcast on social media to gauge public reaction instantly.
 - **Generative AI:** An insurance company sends thousands of free-text claim descriptions to an LLM through a service like Amazon Bedrock and asks it to extract structured fields (date, type of damage, estimated cost) into a table that analysts can query. Because LLMs can make mistakes, a sample of the outputs is reviewed by people.
-- **AutoML:** A mid-sized e-commerce company uses Vertex AI's AutoML for tabular data to predict customer churn. Their business analysts upload a CSV of past customer behavior (purchase history, time on site, etc.) and use the no-code interface to train a model that predicts which current customers are at high risk of leaving.
+- **AutoML:** A mid-sized e-commerce company uses AutoML for tabular data on Google's Gemini Enterprise Agent Platform to predict customer churn. Their business analysts upload a CSV of past customer behavior (purchase history, time on site, etc.) and use the no-code interface to train a model that predicts which current customers are at high risk of leaving.
 - **Custom ML:** Companies with large data science teams, such as Airbnb, build highly customized ML platforms on top of cloud infrastructure to power sophisticated search ranking and pricing models. Teams that don't want to build everything in-house can use managed platforms like Amazon SageMaker AI instead.
 
 ---

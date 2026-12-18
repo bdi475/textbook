@@ -6,6 +6,10 @@ But AI and Machine Learning have changed the game. Instead of just describing th
 
 Two things made this possible: we suddenly have access to massive amounts of data, and researchers have built incredibly powerful models that we can use right out of the box. The most visible example is the rise of large language models (LLMs) and generative AI assistants since 2022, but the same ideas power many smaller, specialized models that analysts use every day.
 
+:::{note} Python and package versions used in this chapter
+The code examples and printed outputs in this chapter were produced with Python 3.15.3, `transformers` 5.27.1, `torch` 2.16.0, `vaderSentiment` 3.3.2, `pandas` 3.1.2, and `networkx` 3.7. If you use different versions, some outputs (especially model scores) may differ slightly.
+:::
+
 ## 🤗 Transfer Learning & Hugging Face
 
 Here's the old problem: if you wanted to build an AI model that could, say, analyze customer reviews, you needed millions of labeled examples and weeks of training on expensive GPUs. Most companies just couldn't do it.
@@ -266,13 +270,13 @@ results = ner_pipeline(text)
 print(results)
 # Output:
 # [
-#  {'entity_group': 'PER', 'score': 0.99..., 'word': 'Tim Cook', ...},
-#  {'entity_group': 'ORG', 'score': 0.89..., 'word': 'Apple', ...},
-#  {'entity_group': 'ORG', 'score': 0.99..., 'word': 'Microsoft', ...}
+#  {'entity_group': 'PER', 'score': np.float32(0.99...), 'word': 'Tim Cook', ...},
+#  {'entity_group': 'ORG', 'score': np.float32(0.89...), 'word': 'Apple', ...},
+#  {'entity_group': 'ORG', 'score': np.float32(0.99...), 'word': 'Microsoft', ...}
 # ]
 ```
 
-It found Tim Cook (a person) and both Apple and Microsoft (organizations). You could use this to automatically extract company mentions from thousands of news articles or customer feedback.
+It found Tim Cook (a person) and both Apple and Microsoft (organizations). (The scores are NumPy numbers, which is why they print as `np.float32(...)`; you can use them like regular floats.) You could use this to automatically extract company mentions from thousands of news articles or customer feedback.
 
 ---
 
