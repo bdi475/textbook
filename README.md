@@ -29,6 +29,10 @@ jupyter book build --html
 
 Jupyter Book 2 runs on Node.js. The GitHub Actions workflow in `.github/workflows/deploy.yml` uses Node.js 24 (LTS) to build and deploy the site to GitHub Pages.
 
+### 🐍 Python and Package Versions
+
+Each lecture notebook prints the Python and package versions used to generate its outputs in a cell near the top. When you re-run a notebook to refresh its outputs, keep that cell so the stated versions always match the outputs.
+
 ## ⚖️ License
 
 This textbook is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
